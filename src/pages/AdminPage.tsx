@@ -22,7 +22,7 @@ import { getCurrentUser, logout, getDashboardStats } from '@/lib/supabase-api';
 import { getRestaurantById, getCategoriesByRestaurant, getProductsByRestaurant } from '@/lib/supabase-api';
 import type { Restaurant, Category, Product } from '@/lib/supabase-api';
 import { Helmet } from 'react-helmet-async';
-
+import { BarChart2 } from 'lucide-react';
 interface User {
   id: string;
   email: string;
@@ -115,21 +115,20 @@ export function AdminPage() {
       <Helmet>
         <title>Panel de Administración | Menú Digital</title>
         <meta name="description" content="Gestiona tu menú, productos, categorías y configura tu carta QR." />
-        {/* No indexar panel admin */}
+       
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
     <div className="min-h-screen bg-gray-100">
-      {/* Header */}
+     
       <header className="bg-white border-b sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
+            <Button variant="outline" size="sm" onClick={() => navigate('/analytics')}>
+              <BarChart2 className="w-4 h-4 mr-1" />
+              Analytics
+            </Button>
             <div className="flex items-center gap-3">
-              <div 
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold"
-                style={{ backgroundColor: restaurant.primary_color }}
-              >
-                {restaurant.name.charAt(0).toUpperCase()}
-              </div>
+     
               <div>
                 <h1 className="font-semibold text-lg">{restaurant.name}</h1>
                 <p className="text-xs text-gray-500">Panel de Administración</p>
@@ -157,7 +156,7 @@ export function AdminPage() {
         </div>
       </header>
 
-      {/* Main Content */}
+     
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="grid grid-cols-3 sm:grid-cols-6 w-full h-auto">
@@ -187,7 +186,7 @@ export function AdminPage() {
             </TabsTrigger>
           </TabsList>
 
-          {/* Dashboard Tab */}
+          
           <TabsContent value="dashboard" className="space-y-6">
             <DashboardStats stats={stats} restaurantId={restaurant.id} />
             

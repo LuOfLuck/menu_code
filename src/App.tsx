@@ -7,7 +7,7 @@ import { AdminPage } from '@/pages/AdminPage';
 import { OrderViewPage } from '@/pages/OrderViewPage';
 import { Toaster } from '@/components/ui/sonner';
 import { CartProvider } from '@/contexts/CartContext';
-
+import { AnalyticsPage } from '@/pages/AnalyticsPage';
 function App() {
   return (
     <HelmetProvider>
@@ -19,6 +19,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/pedido/:token" element={<OrderViewPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
           </Routes>
           <Toaster />
         </Router>

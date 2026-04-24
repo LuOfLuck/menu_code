@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Package, CheckCircle, XCircle, Folder, ShoppingCart, Clock, ChefHat, Eye } from 'lucide-react';
+import { Package, CheckCircle, XCircle, Folder, Clock, Eye } from 'lucide-react';
 import { getRestaurantOrders } from '@/lib/supabase-api-orders';
 
 interface DashboardStatsProps {
@@ -84,38 +84,6 @@ export function DashboardStats({ stats, restaurantId }: DashboardStatsProps) {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">En Preparación</CardTitle>
-              <ChefHat className="h-4 w-4 text-orange-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-orange-600">{orderStats.preparingOrders}</div>
-              <p className="text-xs text-gray-500">Cocina activa</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Pedidos</CardTitle>
-              <ShoppingCart className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{orderStats.totalOrders}</div>
-              <p className="text-xs text-gray-500">Histórico</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Cancelados</CardTitle>
-              <XCircle className="h-4 w-4 text-gray-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-gray-600">{orderStats.cancelledOrders}</div>
-              <p className="text-xs text-gray-500">Por clientes</p>
-            </CardContent>
-          </Card>
         </div>
       )}
 

@@ -37,8 +37,7 @@ export function ClassicMenu({ menuData, slug }: MenuStyleProps) {
           <h1 className="text-5xl md:text-6xl font-bold text-[#3d2b1a] leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             {restaurant.name}
           </h1>
-          <p className="text-[#8b5e3c] mt-3 text-sm tracking-widest uppercase">Est. 2024</p>
-
+          
           {/* Ornamento inferior */}
           <div className="flex items-center justify-center gap-4 mt-4 text-[#8b5e3c]">
             <div className="h-px flex-1 max-w-24 bg-[#8b5e3c]/40" />
@@ -53,20 +52,19 @@ export function ClassicMenu({ menuData, slug }: MenuStyleProps) {
         <div className="max-w-3xl mx-auto px-8">
           <div className="flex gap-0 overflow-x-auto scrollbar-hide">
             {categories.map((cat) => (
-              <a
+              <button
                 key={cat.id}
-                href={`#cat-${cat.id}`}
-                className="whitespace-nowrap px-5 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-200 border-b-2 hover:text-[#5c3d1e]"
-                style={{
-                  color: '#8b5e3c',
-                  borderColor: 'transparent',
-                  fontFamily: "'Playfair Display', Georgia, serif",
+                onClick={() => {
+                  const element = document.getElementById(`cat-${cat.id}`);
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = '#8b5e3c')}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = 'transparent')}
+                className="whitespace-nowrap px-5 py-4 text-sm font-semibold tracking-widest uppercase transition-all duration-200 border-b-2 text-[#8b5e3c] border-transparent hover:text-[#5c3d1e] hover:border-[#8b5e3c]"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 {cat.name}
-              </a>
+              </button>
             ))}
           </div>
         </div>
@@ -75,11 +73,14 @@ export function ClassicMenu({ menuData, slug }: MenuStyleProps) {
       {/* Menu content */}
       <main className="max-w-3xl mx-auto px-8 py-10 pb-28">
         {categories.map((category, catIdx) => (
-          <section key={category.id} id={`cat-${category.id}`} className={catIdx > 0 ? 'mt-14' : ''}>
-            {/* Category header */}
+            <section 
+                key={category.id} 
+                id={`cat-${category.id}`} 
+                className={`${catIdx > 0 ? 'mt-14' : ''} scroll-mt-24`}
+            >
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-[#3d2b1a]" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-                {category.name}
+                {category.name} 
               </h2>
               <div className="flex items-center justify-center gap-3 mt-2">
                 <div className="h-px flex-1 max-w-20 bg-[#8b5e3c]/30" />

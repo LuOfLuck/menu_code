@@ -29,6 +29,7 @@ const StylePreview = ({ styleId, isActive }: { styleId: MenuStyle; isActive: boo
         </div>
       </div>
     ),
+    
     modern: (
       <div className="w-full h-full flex flex-col overflow-hidden" style={{ background: 'linear-gradient(135deg, #f0f4ff, #faf5ff)' }}>
         <div className="h-8 flex items-center px-2" style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)' }}>
@@ -45,6 +46,7 @@ const StylePreview = ({ styleId, isActive }: { styleId: MenuStyle; isActive: boo
         </div>
       </div>
     ),
+    
     fastfood: (
       <div className="w-full h-full bg-[#fff7ed] flex flex-col overflow-hidden">
         <div className="bg-[#ea580c] h-8 flex items-center justify-center gap-1">
@@ -144,12 +146,13 @@ export function MenuStyleSelector({ restaurant, onUpdate }: MenuStyleSelectorPro
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
-          {MENU_STYLES.map((style) => (
-            <div
+          {MENU_STYLES.filter((style) => (style.id !== "modern" && style.id !== "grid"  )).map((style) => (
+           
+                          <div
               key={style.id}
               className="cursor-pointer"
               onClick={() => setSelectedStyle(style.id)}
-            >
+            > {style.id}
               <StylePreview styleId={style.id} isActive={selectedStyle === style.id} />
               <div className="mt-2 text-center">
                 <p className={`text-sm font-semibold transition-colors ${selectedStyle === style.id ? 'text-blue-600' : 'text-gray-700'}`}>
@@ -158,6 +161,9 @@ export function MenuStyleSelector({ restaurant, onUpdate }: MenuStyleSelectorPro
                 <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{style.description}</p>
               </div>
             </div>
+            
+          
+
           ))}
         </div>
 
